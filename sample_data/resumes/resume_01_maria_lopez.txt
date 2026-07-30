@@ -1,0 +1,23 @@
+Maria Lopez
+Backend Software Engineer
+
+Summary
+5+ years of experience building backend services in Python. Strong background in
+REST API design, SQL, Docker, and AWS deployment.
+
+Experience
+Senior Backend Engineer, Northwind Systems (2021-Present)
+- Built and maintained REST APIs in Django and Flask serving 2M requests/day
+- Deployed services to AWS using Docker and CI/CD pipelines (GitHub Actions)
+- Wrote SQL queries and optimized PostgreSQL performance
+- Collaborated with the data team on ETL pipelines using Airflow
+
+Backend Engineer, Cedar Analytics (2019-2021)
+- Developed internal tools in Python and Flask
+- Worked in an Agile/Scrum team with two-week sprints
+
+Education
+Bachelor of Science in Computer Science, State University, 2019
+
+Skills
+Python, Django, Flask, SQL, AWS, Docker, CI/CD, Git, REST API, Airflow, Agile, Scrum

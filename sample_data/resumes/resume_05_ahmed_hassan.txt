@@ -1,0 +1,21 @@
+Ahmed Hassan
+Backend Engineer
+
+Summary
+4 years of experience developing backend systems primarily in Python and SQL.
+
+Experience
+Backend Engineer, Harbor Fintech (2021-Present)
+- Built REST APIs in Django for a payments platform
+- Wrote and optimized SQL queries against PostgreSQL and MySQL
+- Deployed applications using Docker on AWS EC2
+- Participated in Agile ceremonies including sprint planning and retros
+
+Software Engineer Intern, Harbor Fintech (2020-2021)
+- Assisted with unit testing and CI pipeline maintenance
+
+Education
+Bachelor of Science in Computer Science, Coastal University, 2020
+
+Skills
+Python, Django, SQL, PostgreSQL, MySQL, Docker, AWS, Git, REST API, Agile, CI/CD

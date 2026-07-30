@@ -1,0 +1,18 @@
+James Carter
+Software Developer
+
+Summary
+2 years of experience as a junior developer focused on front-end work, with some
+exposure to backend basics.
+
+Experience
+Junior Developer, Bright Web Co (2023-Present)
+- Built UI components using React and JavaScript
+- Fixed bugs in a Node.js backend
+- Used Git for version control
+
+Education
+Bachelor of Arts in Economics, Lakeside College, 2022
+
+Skills
+JavaScript, React, HTML, CSS, Node.js, Git

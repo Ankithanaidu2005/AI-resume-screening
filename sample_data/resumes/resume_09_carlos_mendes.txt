@@ -1,0 +1,22 @@
+Carlos Mendes
+DevOps / Backend Engineer
+
+Summary
+8 years of experience spanning backend development and DevOps/infrastructure work.
+
+Experience
+Senior DevOps Engineer, Atlas Cloud (2019-Present)
+- Managed AWS infrastructure using Terraform and Kubernetes
+- Built CI/CD pipelines with Docker and Jenkins
+- Supported backend teams building REST APIs in Python and Java
+- Set up Kafka-based event pipelines for microservices
+
+Backend Developer, Ironforge Software (2016-2019)
+- Developed backend services in Python and SQL
+- Worked in Agile/Scrum teams
+
+Education
+Bachelor of Science in Computer Engineering, Bayview Institute, 2016
+
+Skills
+Python, Java, SQL, AWS, Docker, Kubernetes, Terraform, Kafka, CI/CD, REST API, Agile, Scrum, Git

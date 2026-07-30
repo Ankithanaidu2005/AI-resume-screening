@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screener & Candidate Ranker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- App Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-wrapper">
+        <!-- Top Navigation -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-badge">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <div class="brand-info">
+                    <h1>AI Resume Screener</h1>
+                    <p class="subtitle">NLP Matching & Gemini 3.6 Flash Intelligence</p>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="stat-pill">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Resumes Loaded: <strong id="stat-count">0</strong></span>
+                </div>
+                <div class="stat-pill highlight">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Model: <strong id="stat-model">Gemini 3.6 Flash</strong></span>
+                </div>
+                <div class="stat-pill status-ready" id="status-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="status-text">System Ready</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="btn btn-outline" id="btn-export-csv" onclick="downloadFile('ranked_candidates.csv')">
+                    <i class="fa-solid fa-file-csv"></i> CSV
+                </button>
+                <button class="btn btn-outline" id="btn-export-json" onclick="downloadFile('ranked_candidates.json')">
+                    <i class="fa-solid fa-file-code"></i> JSON
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Sidebar: Job Description & Upload Controls -->
+            <aside class="control-panel">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-briefcase"></i> Job Description</h2>
+                        <div class="header-actions">
+                            <select id="preset-selector" onchange="handlePresetChange()">
+                                <option value="current">Current Active JD</option>
+                                <option value="backend">Backend Engineer (Python/AWS)</option>
+                                <option value="frontend">Frontend Developer (React/Node)</option>
+                                <option value="data">Data Scientist (ML/PyTorch)</option>
+                                <option value="custom">Custom Job Description</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="jd-mode-badge hidden" id="custom-jd-badge">
+                            <i class="fa-solid fa-pen-to-square"></i> Editing Custom Job Description
+                        </div>
+                        <textarea id="jd-editor" placeholder="Paste or type any custom Job Description here..." rows="8" oninput="handleJDTyping()"></textarea>
+                        <div class="jd-skills-preview">
+                            <span class="label">Extracted JD Skills & Keywords:</span>
+                            <div class="tag-cloud" id="jd-skills-tags">
+                                <span class="tag tag-dim">Click "Screen & Rank Candidates" to extract</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-4">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-folder-open"></i> Resumes Source</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="source-selector">
+                            <label class="radio-label">
+                                <input type="radio" name="resume_source" value="all" checked onchange="fetchResumesList()">
+                                <span>All Resumes (Sample + Uploads)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="resume_source" value="sample" onchange="fetchResumesList()">
+                                <span>Sample Resumes Only</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="resume_source" value="uploaded" onchange="fetchResumesList()">
+                                <span>Custom Uploads Only</span>
+                            </label>
+                        </div>
+
+                        <!-- Drag & Drop Zone -->
+                        <div class="drop-zone" id="drop-zone">
+                            <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                            <p>Drag & Drop resumes (.pdf, .docx, .txt)</p>
+                            <span class="or-divider">or</span>
+                            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('file-input').click()">
+                                Choose Files
+                            </button>
+                            <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt,.md" style="display:none" onchange="handleFileUpload(this.files)">
+                        </div>
+
+                        <!-- Uploaded Files List -->
+                        <div class="uploaded-files-section mt-3">
+                            <span class="label">Active Resumes List:</span>
+                            <div class="uploaded-files-list" id="uploaded-files-list">
+                                <span class="tag tag-dim">Loading files...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screening Trigger Card -->
+                <div class="glass-card mt-4 trigger-card">
+                    <div class="card-body">
+                        <div class="toggle-option">
+                            <label class="switch">
+                                <input type="checkbox" id="chk-use-llm" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <div class="toggle-label">
+                                <strong>Enable Gemini AI Fit Reasoning</strong>
+                                <p>Generate plain-English fit & gap analysis for every candidate</p>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-block btn-lg" id="btn-screen" onclick="runScreening()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Screen & Rank Candidates
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Leaderboard & Candidate Grid -->
+            <section class="results-panel">
+                <!-- Search & Filters Toolbar -->
+                <div class="toolbar-glass">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-candidate" placeholder="Search candidate name, skill, education, experience, or file..." oninput="filterCandidates()" onkeyup="filterCandidates()">
+
+                    </div>
+
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all" id="tab-all" onclick="setFilter('all', this)">All (0)</button>
+                        <button class="filter-tab" data-filter="strong" id="tab-strong" onclick="setFilter('strong', this)">Strong Match (>35%) (0)</button>
+                        <button class="filter-tab" data-filter="moderate" id="tab-moderate" onclick="setFilter('moderate', this)">Moderate (20-35%) (0)</button>
+                        <button class="filter-tab" data-filter="low" id="tab-low" onclick="setFilter('low', this)">Low Match (<20%) (0)</button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="spinner-ring"></div>
+                    <h3>AI Agent Screening in Progress...</h3>
+                    <p>Parsing resumes, computing TF-IDF similarity & generating Gemini 3.6 Flash reasoning</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fa-solid fa-users-viewfinder"></i>
+                    <h2>No Screening Results Loaded</h2>
+                    <p>Click "Screen & Rank Candidates" to evaluate your sample and uploaded resumes against the active Job Description.</p>
+                </div>
+
+                <!-- Candidates Card Grid -->
+                <div class="candidate-grid" id="candidate-grid"></div>
+            </section>
+        </main>
+
+        <!-- Candidate Detail Modal -->
+        <div class="modal-backdrop hidden" id="detail-modal">
+            <div class="modal-content glass-card">
+                <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="modal-header">
+                    <div class="rank-badge" id="modal-rank">#1</div>
+                    <div class="candidate-headline">
+                        <h2 id="modal-name">Candidate Name</h2>
+                        <div class="sub-tags">
+                            <span class="file-tag" id="modal-filename">resume_file.txt</span>
+                            <span class="type-badge" id="modal-type-badge">Sample</span>
+                        </div>
+                    </div>
+                    <div class="score-badge" id="modal-score">0.487</div>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Score Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-val" id="modal-sim">0.33</span>
+                            <span class="metric-label">TF-IDF Text Sim (60%)</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="modal-overlap">72.2%</span>
+                            <span class="metric-label">Skill Overlap (40%)</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="modal-exp">5 Yrs</span>
+                            <span class="metric-label">Experience</span>
+                        </div>
+                    </div>
+
+                    <!-- AI Reasoning Box -->
+                    <div class="reasoning-box">
+                        <h3><i class="fa-solid fa-sparkles"></i> Gemini AI Fit Assessment</h3>
+                        <p id="modal-reasoning">Assessment details loading...</p>
+                    </div>
+
+                    <!-- Matched Skills -->
+                    <div class="section-box mt-3">
+                        <h3>Extracted Skills & Education</h3>
+                        <div class="tag-cloud" id="modal-skills"></div>
+                    </div>
+
+                    <!-- Raw Resume Snippet -->
+                    <div class="section-box mt-3">
+                        <h3>Resume Text Preview</h3>
+                        <pre class="code-preview" id="modal-resume-text"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

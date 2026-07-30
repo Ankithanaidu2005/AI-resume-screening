@@ -1,0 +1,23 @@
+Wei Zhang
+Data Scientist
+
+Summary
+5 years of experience in machine learning and data analysis, with some backend
+API experience for model deployment.
+
+Experience
+Data Scientist, Insight Labs (2021-Present)
+- Built machine learning models using scikit-learn and PyTorch
+- Deployed models behind REST APIs built with Flask
+- Used Python and SQL for data analysis and pipeline work
+- Worked with Docker to containerize model-serving services
+
+Data Analyst, Insight Labs (2019-2021)
+- Performed data analysis using Python, pandas, and SQL
+
+Education
+Master of Science in Data Science, Metro University, 2019
+Bachelor of Science in Computer Science, Metro University, 2017
+
+Skills
+Python, Machine Learning, Deep Learning, PyTorch, Scikit-learn, Pandas, SQL, Flask, REST API, Docker, Data Analysis

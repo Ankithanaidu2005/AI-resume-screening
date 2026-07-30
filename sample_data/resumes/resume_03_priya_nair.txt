@@ -1,0 +1,23 @@
+Priya Nair
+Backend / Platform Engineer
+
+Summary
+6 years of experience in backend systems, cloud infrastructure, and DevOps.
+
+Experience
+Platform Engineer, Vector Cloud (2020-Present)
+- Designed REST APIs in Python (FastAPI) for internal platform services
+- Managed Kubernetes clusters and Terraform infrastructure-as-code on AWS
+- Built CI/CD pipelines with Docker and GitHub Actions
+- Led migration of legacy SQL databases to a managed Postgres service
+
+Software Engineer, Delta Systems (2017-2020)
+- Developed backend services in Python and Java
+- Worked with Kafka for event streaming
+
+Education
+Master of Science in Computer Science, Tech Institute, 2017
+Bachelor of Science in Computer Science, Tech Institute, 2015
+
+Skills
+Python, FastAPI, Java, SQL, AWS, Docker, Kubernetes, Terraform, Kafka, CI/CD, Git, REST API, Agile

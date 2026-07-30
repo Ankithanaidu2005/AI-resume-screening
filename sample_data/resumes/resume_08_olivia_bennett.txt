@@ -1,0 +1,17 @@
+Olivia Bennett
+Junior Backend Developer
+
+Summary
+1 year of experience as a backend developer, recent computer science graduate.
+
+Experience
+Junior Backend Developer, Sparrow Apps (2024-Present)
+- Built small REST API endpoints in Python using Flask
+- Wrote basic SQL queries for a PostgreSQL database
+- Used Git for version control in a small team
+
+Education
+Bachelor of Science in Computer Science, Northgate University, 2024
+
+Skills
+Python, Flask, SQL, Git, REST API

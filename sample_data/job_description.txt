@@ -1,0 +1,23 @@
+Job Title: Backend Software Engineer
+
+We are hiring a Backend Software Engineer to join our growing platform team.
+
+Responsibilities:
+- Design and build REST APIs and backend services in Python
+- Work with SQL databases and write efficient queries
+- Deploy and monitor services on AWS using Docker and CI/CD pipelines
+- Collaborate with the data team on ETL pipelines and data quality
+- Participate in an Agile/Scrum development process
+
+Requirements:
+- 3+ years of experience in backend software development
+- Strong proficiency in Python; familiarity with Django or Flask
+- Experience with SQL, REST API design, and Git
+- Experience with AWS, Docker, and CI/CD
+- Bachelor's degree in Computer Science or related field
+- Good communication skills and experience working in Agile teams
+
+Nice to have:
+- Experience with Kubernetes and Terraform
+- Experience with Kafka or Airflow
+- Exposure to machine learning or data science workflows

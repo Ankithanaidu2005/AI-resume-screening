@@ -1,0 +1,19 @@
+Thomas Reed
+Backend Engineer
+
+Summary
+3 years of experience as a backend engineer, focused on Python and cloud services.
+
+Experience
+Backend Engineer, Fernwood Software (2022-Present)
+- Built and maintained REST APIs in Django
+- Deployed applications to AWS using Docker
+- Wrote SQL queries against a PostgreSQL database
+- Set up basic CI/CD pipelines with GitHub Actions
+- Worked in an Agile team with weekly sprints
+
+Education
+Bachelor of Science in Computer Science, Millbrook University, 2021
+
+Skills
+Python, Django, SQL, AWS, Docker, CI/CD, Git, REST API, Agile
